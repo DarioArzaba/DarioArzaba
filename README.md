@@ -2816,7 +2816,9 @@ This is a tiny ASCII game I made. Click the screen to play it and then send your
 <div align="center">
 
 <!-- LEADERBOARD:START -->
-_No scores yet. Be the first!_
+| # | Player | Score | Date |
+|:-:|:--|--:|:-:|
+| 1 | [@DarioArzaba](https://github.com/DarioArzaba) | 480 | 2026-12-05 |
 <!-- LEADERBOARD:END -->
 
 </div>
