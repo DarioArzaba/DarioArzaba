@@ -76,8 +76,6 @@
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/godot/godot-original.svg" alt="Godot" title="Godot" width="32" height="32"/>
 </p>
 
-<br/>
-
 ## Coding Activity
 
 <img
@@ -95,13 +93,14 @@
 <p align="center">
   <img src="assets/signature.svg" width="260" alt="Dario Arzaba, handwritten">
   <br>
+	<br>
   <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FDarioArzaba&label=Visitor&countColor=%23ba68c8g" />
   <br>
   <br>
   ⭐ Thank you ⭐<br>
 </p>
 
-<br/>
+<br/><br>
 
 ## 3D Models
 
@@ -109,7 +108,7 @@
   Feel free to grab a copyfrom GrabCAD:<br/>
 </p>
 <a href="https://grabcad.com/dario.arzaba-1" target="blank"><img align="center" src="S1.png" alt="GrabCAD"/></a>
-<br/>
+<br/><br>
 
 Fun fact: a README can render 3D models ->
 
