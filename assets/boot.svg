@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="402" viewBox="0 0 800 402">
+<style>
+text { font-family: 'Courier New', Courier, 'Liberation Mono', monospace; font-size: 15px; font-weight: bold; white-space: pre; }
+.ln, .item, .flash, .cur { opacity: 0; }
+.ln { animation: show .01s linear forwards; }
+.flash { animation: flash .09s step-end forwards; }
+.pend { animation: hide .01s linear forwards; }
+.cur { animation: show .01s linear forwards, blink 1s step-end infinite; }
+@keyframes show { to { opacity: 1; } }
+@keyframes hide { to { opacity: 0; } }
+@keyframes flash { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes up { to { transform: translateY(-22px); } }
+</style>
+<rect width="800" height="402" fill="#000000"/>
+<text x="26" y="38" fill="#ffffff" class="ln" style="animation-delay:0.20s">BIOS Version 2.6.12   Release 12/04/2026</text>
+<text x="26" y="60" fill="#bdbdbd" class="ln" style="animation-delay:0.50s">CPU: x86-64 Processor @ 3.60 GHz, 8 cores</text>
+<text x="26" y="82" fill="#bdbdbd" class="ln" style="animation-delay:0.80s">Memory Test:</text>
+<text x="143" y="82" fill="#bdbdbd" class="flash" style="animation-delay:0.90s">512M</text>
+<text x="143" y="82" fill="#bdbdbd" class="flash" style="animation-delay:0.99s">1024M</text>
+<text x="143" y="82" fill="#bdbdbd" class="flash" style="animation-delay:1.08s">2048M</text>
+<text x="143" y="82" fill="#bdbdbd" class="flash" style="animation-delay:1.17s">4096M</text>
+<text x="143" y="82" fill="#bdbdbd" class="flash" style="animation-delay:1.26s">6144M</text>
+<text x="143" y="82" fill="#bdbdbd" class="flash" style="animation-delay:1.35s">8192M</text>
+<text x="143" y="82" fill="#bdbdbd" class="flash" style="animation-delay:1.44s">10240M</text>
+<text x="143" y="82" fill="#bdbdbd" class="flash" style="animation-delay:1.53s">12288M</text>
+<text x="143" y="82" fill="#bdbdbd" class="flash" style="animation-delay:1.62s">14336M</text>
+<text x="143" y="82" fill="#bdbdbd" class="ln" style="animation-delay:1.71s">16384M OK</text>
+<text x="26" y="126" fill="#bdbdbd" class="ln" style="animation-delay:2.10s">Initializing devices ...</text>
+<g class="item" style="animation:show .01s linear 2.40s forwards, up .01s linear 2.64s forwards, hide .01s linear 2.88s forwards"><text x="44" y="170" fill="#bdbdbd">USB controllers ...................</text><text x="386" y="170" fill="#bdbdbd" class="pend" style="animation-delay:2.52s">[    ]</text><text x="386" y="170" fill="#ffffff" class="ln" style="animation-delay:2.52s">[ OK ]</text></g>
+<g class="item" style="animation:show .01s linear 2.64s forwards, up .01s linear 2.88s forwards, hide .01s linear 3.12s forwards"><text x="44" y="170" fill="#bdbdbd">SATA port 0: SSD 512 GB ...........</text><text x="386" y="170" fill="#bdbdbd" class="pend" style="animation-delay:2.76s">[    ]</text><text x="386" y="170" fill="#ffffff" class="ln" style="animation-delay:2.76s">[ OK ]</text></g>
+<g class="item" style="animation:show .01s linear 2.88s forwards, up .01s linear 3.12s forwards, hide .01s linear 3.36s forwards"><text x="44" y="170" fill="#bdbdbd">Mechatronics engineer .............</text><text x="386" y="170" fill="#bdbdbd" class="pend" style="animation-delay:3.00s">[    ]</text><text x="386" y="170" fill="#ffffff" class="ln" style="animation-delay:3.00s">[ OK ]</text></g>
+<g class="item" style="animation:show .01s linear 3.12s forwards, up .01s linear 3.36s forwards, hide .01s linear 3.60s forwards"><text x="44" y="170" fill="#bdbdbd">Keyboard ..........................</text><text x="386" y="170" fill="#bdbdbd" class="pend" style="animation-delay:3.24s">[    ]</text><text x="386" y="170" fill="#ffffff" class="ln" style="animation-delay:3.24s">[ OK ]</text></g>
+<g class="item" style="animation:show .01s linear 3.36s forwards, up .01s linear 3.60s forwards, hide .01s linear 3.84s forwards"><text x="44" y="170" fill="#bdbdbd">Java, expert level ................</text><text x="386" y="170" fill="#bdbdbd" class="pend" style="animation-delay:3.48s">[    ]</text><text x="386" y="170" fill="#ffffff" class="ln" style="animation-delay:3.48s">[ OK ]</text></g>
+<g class="item" style="animation:show .01s linear 3.60s forwards, up .01s linear 3.84s forwards, hide .01s linear 4.08s forwards"><text x="44" y="170" fill="#bdbdbd">Network adapter ...................</text><text x="386" y="170" fill="#bdbdbd" class="pend" style="animation-delay:3.72s">[    ]</text><text x="386" y="170" fill="#ffffff" class="ln" style="animation-delay:3.72s">[ OK ]</text></g>
+<g class="item" style="animation:show .01s linear 3.84s forwards, up .01s linear 4.08s forwards, hide .01s linear 4.32s forwards"><text x="44" y="170" fill="#bdbdbd">Kotlin ............................</text><text x="386" y="170" fill="#bdbdbd" class="pend" style="animation-delay:3.96s">[    ]</text><text x="386" y="170" fill="#ffffff" class="ln" style="animation-delay:3.96s">[ OK ]</text></g>
+<g class="item" style="animation:show .01s linear 4.08s forwards, up .01s linear 4.32s forwards, hide .01s linear 4.56s forwards"><text x="44" y="170" fill="#bdbdbd">Audio device ......................</text><text x="386" y="170" fill="#bdbdbd" class="pend" style="animation-delay:4.20s">[    ]</text><text x="386" y="170" fill="#ffffff" class="ln" style="animation-delay:4.20s">[ OK ]</text></g>
+<g class="item" style="animation:show .01s linear 4.32s forwards, up .01s linear 4.56s forwards, hide .01s linear 4.80s forwards"><text x="44" y="170" fill="#bdbdbd">Rust ..............................</text><text x="386" y="170" fill="#bdbdbd" class="pend" style="animation-delay:4.44s">[    ]</text><text x="386" y="170" fill="#ffffff" class="ln" style="animation-delay:4.44s">[ OK ]</text></g>
+<g class="item" style="animation:show .01s linear 4.56s forwards, up .01s linear 4.80s forwards, hide .01s linear 5.04s forwards"><text x="44" y="170" fill="#bdbdbd">SATA port 1: HDD 2 TB .............</text><text x="386" y="170" fill="#bdbdbd" class="pend" style="animation-delay:4.68s">[    ]</text><text x="386" y="170" fill="#ffffff" class="ln" style="animation-delay:4.68s">[ OK ]</text></g>
+<g class="item" style="animation:show .01s linear 4.80s forwards, up .01s linear 5.04s forwards, hide .01s linear 5.28s forwards"><text x="44" y="170" fill="#bdbdbd">Selenium WebDriver ................</text><text x="386" y="170" fill="#bdbdbd" class="pend" style="animation-delay:4.92s">[    ]</text><text x="386" y="170" fill="#ffffff" class="ln" style="animation-delay:4.92s">[ OK ]</text></g>
+<g class="item" style="animation:show .01s linear 5.04s forwards, up .01s linear 5.28s forwards, hide .01s linear 5.52s forwards"><text x="44" y="170" fill="#bdbdbd">Playwright ........................</text><text x="386" y="170" fill="#bdbdbd" class="pend" style="animation-delay:5.16s">[    ]</text><text x="386" y="170" fill="#ffffff" class="ln" style="animation-delay:5.16s">[ OK ]</text></g>
+<g class="item" style="animation:show .01s linear 5.28s forwards, up .01s linear 5.52s forwards, hide .01s linear 5.76s forwards"><text x="44" y="170" fill="#bdbdbd">Display adapter ...................</text><text x="386" y="170" fill="#bdbdbd" class="pend" style="animation-delay:5.40s">[    ]</text><text x="386" y="170" fill="#ffffff" class="ln" style="animation-delay:5.40s">[ OK ]</text></g>
+<g class="item" style="animation:show .01s linear 5.52s forwards, up .01s linear 5.76s forwards, hide .01s linear 6.00s forwards"><text x="44" y="170" fill="#bdbdbd">Python ............................</text><text x="386" y="170" fill="#bdbdbd" class="pend" style="animation-delay:5.64s">[    ]</text><text x="386" y="170" fill="#ffffff" class="ln" style="animation-delay:5.64s">[ OK ]</text></g>
+<g class="item" style="animation:show .01s linear 5.76s forwards, up .01s linear 6.00s forwards"><text x="44" y="170" fill="#bdbdbd">TypeScript ........................</text><text x="386" y="170" fill="#bdbdbd" class="pend" style="animation-delay:5.88s">[    ]</text><text x="386" y="170" fill="#ffffff" class="ln" style="animation-delay:5.88s">[ OK ]</text></g>
+<g class="item" style="animation:show .01s linear 6.00s forwards"><text x="44" y="170" fill="#bdbdbd">Boot device .......................</text><text x="386" y="170" fill="#bdbdbd" class="pend" style="animation-delay:6.12s">[    ]</text><text x="386" y="170" fill="#ffffff" class="ln" style="animation-delay:6.12s">[ OK ]</text></g>
+<text x="26" y="214" fill="#bdbdbd" class="ln" style="animation-delay:6.74s">C:\&gt;</text>
+<text x="71" y="214" fill="#ffffff"><tspan class="ln" style="animation-delay:7.09s">w</tspan><tspan class="ln" style="animation-delay:7.19s">h</tspan><tspan class="ln" style="animation-delay:7.29s">o</tspan><tspan class="ln" style="animation-delay:7.39s">a</tspan><tspan class="ln" style="animation-delay:7.49s">m</tspan><tspan class="ln" style="animation-delay:7.59s">i</tspan></text>
+<text x="26" y="236" fill="#ffffff" class="ln" style="animation-delay:8.09s">Dario Arzaba =</text>
+<text x="26" y="258" fill="#bdbdbd" class="ln" style="animation-delay:8.21s">I'm a software engineer who loves turning ideas into code that just works. These</text>
+<text x="26" y="280" fill="#bdbdbd" class="ln" style="animation-delay:8.33s">days I build test automation: frameworks in Java with Selenium and Playwright</text>
+<text x="26" y="302" fill="#bdbdbd" class="ln" style="animation-delay:8.45s">that catch bugs long before users ever see them. I'm a big fan of open source,</text>
+<text x="26" y="324" fill="#bdbdbd" class="ln" style="animation-delay:8.57s">new tech and learning in public. Lately I've been writing a lot of Kotlin and</text>
+<text x="26" y="346" fill="#bdbdbd" class="ln" style="animation-delay:8.69s">Rust, always from Neovim on Linux.</text>
+<text x="26" y="376.8" fill="#bdbdbd" class="ln" style="animation-delay:8.99s">C:\&gt;</text>
+<rect x="71" y="379.8" width="9" height="3" fill="#bdbdbd" class="cur" style="animation-delay:8.99s, 8.99s"/>
+</svg>

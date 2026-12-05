@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space Shooter · Dario Arzaba</title>
+<style>
+  html, body { margin: 0; background: #000; color: #bdbdbd; }
+  body { display: flex; flex-direction: column; align-items: center; min-height: 100vh;
+         font-family: 'Courier New', Courier, monospace; font-weight: bold; }
+  pre { margin: 24px 0 8px; font: inherit; font-size: clamp(10px, 2.6vw, 18px); line-height: 1.15;
+        padding: 10px 14px; border: 2px solid #555; user-select: none; }
+  .ship { color: #fff; }
+  .hit { color: #fff; }
+  p { margin: 6px 0; font-size: 14px; text-align: center; }
+  a { color: #fff; }
+  #submit { display: none; }
+  .pad { display: none; gap: 10px; margin: 10px 0 24px; }
+  .pad button { font: inherit; font-size: 18px; background: #000; color: #bdbdbd; border: 2px solid #555;
+                padding: 14px 22px; touch-action: manipulation; }
+  @media (pointer: coarse) { .pad { display: flex; } .keys { display: none; } }
+</style>
+</head>
+<body>
+<pre id="screen"></pre>
+<p class="keys">&lt;- -&gt; or A D to move &middot; SPACE to fire &middot; P to pause</p>
+<div class="pad">
+  <button data-k="left">&lt;--</button><button data-k="fire">FIRE</button><button data-k="right">--&gt;</button>
+</div>
+<p id="submit"><a id="submit-link" href="#" target="_blank" rel="noopener">Send my score to the leaderboard on GitHub</a></p>
+<p><a href="https://github.com/DarioArzaba">back to github.com/DarioArzaba</a></p>
+
+<script>
+(() => {
+  const COLS = 48, ROWS = 22, TICK = 50;
+  const REPO = "DarioArzaba/DarioArzaba";
+  const screen = document.getElementById("screen");
+  const submit = document.getElementById("submit");
+  const submitLink = document.getElementById("submit-link");
+  const ENEMIES = ["<o>", "{=}", "/V\\"];
+
+  let hi = 0;
+  try { hi = +localStorage.getItem("ascii-shooter-hi") || 0; } catch (e) {}
+
+  let st, mode = "title", keys = {}, fireCooldown = 0;
+
+  function reset() {
+    st = { x: COLS / 2 - 1, bullets: [], enemies: [], bombs: [], booms: [],
+           stars: Array.from({ length: 18 }, () => ({ x: rnd(COLS), y: rnd(ROWS) })),
+           score: 0, lives: 3, t: 0, hurt: 0 };
+  }
+  const rnd = n => Math.floor(Math.random() * n);
+  const pad = (n, w) => String(n).padStart(w, "0");
+
+  function step() {
+    st.t++;
+    const level = 1 + Math.floor(st.t / 400);
+    // player
+    if (keys.left) st.x = Math.max(0, st.x - 1);
+    if (keys.right) st.x = Math.min(COLS - 3, st.x + 1);
+    if (fireCooldown > 0) fireCooldown--;
+    if (keys.fire && fireCooldown === 0) { st.bullets.push({ x: st.x + 1, y: ROWS - 3 }); fireCooldown = 4; }
+    // stars
+    if (st.t % 3 === 0) st.stars.forEach(s => { s.y++; if (s.y >= ROWS) { s.y = 1; s.x = rnd(COLS); } });
+    // bullets
+    st.bullets.forEach(b => b.y--);
+    st.bullets = st.bullets.filter(b => b.y > 0);
+    // spawn enemies
+    if (Math.random() < 0.025 + level * 0.008 && st.enemies.length < 4 + level) {
+      const x = rnd(COLS - 3);
+      if (!st.enemies.some(e => e.y <= 3 && Math.abs(e.x - x) < 5))
+        st.enemies.push({ x, y: 1, k: rnd(ENEMIES.length), dx: Math.random() < .5 ? -1 : 1 });
+    }
+    // move enemies
+    const fall = Math.max(4, 12 - level);
+    st.enemies.forEach(e => {
+      if (st.t % fall === 0) e.y++;
+      if (e.k === 2 && st.t % 3 === 0) { e.x += e.dx; if (e.x <= 0 || e.x >= COLS - 3) e.dx *= -1; }
+      if (Math.random() < 0.004 * level) st.bombs.push({ x: e.x + 1, y: e.y + 1 });
+    });
+    if (st.t % 2 === 0) st.bombs.forEach(b => b.y++);
+    // collisions: bullets vs enemies
+    st.bullets.forEach(b => st.enemies.forEach(e => {
+      if (!e.dead && !b.used && (b.y === e.y || b.y === e.y + 1) && b.x >= e.x && b.x < e.x + 3) {
+        e.dead = b.used = true; st.score += 10 * (e.k + 1); st.booms.push({ x: e.x, y: e.y, t: 6 });
+      }
+    }));
+    st.bullets = st.bullets.filter(b => !b.used);
+    // enemies reaching the player row, bombs hitting the ship
+    st.enemies.forEach(e => {
+      if (!e.dead && e.y >= ROWS - 3) {
+        e.dead = true; st.booms.push({ x: e.x, y: e.y, t: 6 });
+        if (e.x + 3 > st.x && e.x < st.x + 3) hurt(); else st.score = Math.max(0, st.score - 5);
+      }
+    });
+    st.bombs.forEach(b => {
+      if (b.y === ROWS - 3 && b.x >= st.x && b.x < st.x + 3) { b.used = true; hurt(); }
+    });
+    st.enemies = st.enemies.filter(e => !e.dead);
+    st.bombs = st.bombs.filter(b => !b.used && b.y < ROWS - 1);
+    st.booms.forEach(b => b.t--);
+    st.booms = st.booms.filter(b => b.t > 0);
+    if (st.hurt > 0) st.hurt--;
+    if (st.lives <= 0) gameOver();
+  }
+
+  function hurt() {
+    if (st.hurt > 0) return;
+    st.lives--; st.hurt = 20; st.booms.push({ x: st.x, y: ROWS - 3, t: 8 });
+  }
+
+  function gameOver() {
+    mode = "over";
+    if (st.score > hi) { hi = st.score; try { localStorage.setItem("ascii-shooter-hi", hi); } catch (e) {} }
+    if (st.score > 0) {
+      const q = new URLSearchParams({
+        title: `score: ${st.score}`,
+        body: "Click **Create** to add this score to the leaderboard on my GitHub profile. A bot will update it and close this issue in about a minute.",
+      });
+      submitLink.href = `https://github.com/${REPO}/issues/new?${q}`;
+      submit.style.display = "block";
+    }
+  }
+
+  function grid() {
+    const g = Array.from({ length: ROWS }, () => Array(COLS).fill(" "));
+    const put = (x, y, s) => { for (let i = 0; i < s.length; i++) if (y >= 0 && y < ROWS && x + i >= 0 && x + i < COLS) g[y][x + i] = s[i]; };
+    return { g, put };
+  }
+
+  function render() {
+    const { g, put } = grid();
+    const hud = `SCORE ${pad(st ? st.score : 0, 6)}   HI ${pad(Math.max(hi, st ? st.score : 0), 6)}   LIVES ${st ? "A ".repeat(Math.max(0, st.lives)).trim() : ""}`;
+    let lines;
+    if (mode === "title") {
+      const msg = ["", "", "", "", "",
+        "S P A C E    S H O O T E R", "", "",
+        "<o>  10 pts     {=}  20 pts     /V\\  30 pts", "", "", "",
+        "press SPACE or FIRE to start"];
+      msg.forEach((m, i) => put(Math.floor((COLS - m.length) / 2), i + 2, m));
+      lines = g.map(r => esc(r.join("")));
+    } else {
+      st.stars.forEach(s => put(s.x, s.y, "."));
+      st.enemies.forEach(e => put(e.x, e.y, ENEMIES[e.k]));
+      st.bullets.forEach(b => put(b.x, b.y, "|"));
+      st.bombs.forEach(b => put(b.x, b.y, "!"));
+      st.booms.forEach(b => put(b.x, b.y, b.t > 3 ? "\\|/" : " * "));
+      put(0, ROWS - 1, "-".repeat(COLS));
+      if (mode === "over") {
+        const m = ["G A M E   O V E R", "", `score ${st.score}`, "", "press SPACE or FIRE to play again"];
+        for (let y = 5; y < 14; y++) g[y].fill(" ");
+        m.forEach((s, i) => put(Math.floor((COLS - s.length) / 2), 7 + i, s));
+      }
+      if (mode === "pause") put(Math.floor((COLS - 6) / 2), 9, "PAUSED");
+      lines = g.map(r => esc(r.join("")));
+      if (mode !== "over" && !(st.hurt > 0 && st.hurt % 4 < 2)) {
+        const r = ROWS - 3, row = g[r];
+        lines[r] = esc(row.slice(0, st.x).join("")) + '<span class="ship">/A\\</span>' + esc(row.slice(st.x + 3).join(""));
+        lines[r + 1] = esc(g[r + 1].slice(0, st.x).join("")) + '<span class="ship">^ ^</span>' + esc(g[r + 1].slice(st.x + 3).join(""));
+      }
+    }
+    screen.innerHTML = esc(hud.padEnd(COLS)) + "\n" + "=".repeat(COLS) + "\n" + lines.join("\n");
+  }
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  function start() { reset(); mode = "play"; submit.style.display = "none"; }
+
+  function press(k, down) {
+    if (k === "fire" && down && (mode === "title" || mode === "over")) { start(); keys = {}; return; }
+    keys[k] = down;
+  }
+  const map = { ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right", Space: "fire", ArrowUp: "fire", KeyW: "fire" };
+  addEventListener("keydown", e => {
+    if (e.code === "KeyP" && (mode === "play" || mode === "pause")) { mode = mode === "play" ? "pause" : "play"; return; }
+    if (map[e.code]) { e.preventDefault(); press(map[e.code], true); }
+  });
+  addEventListener("keyup", e => { if (map[e.code]) press(map[e.code], false); });
+  document.querySelectorAll(".pad button").forEach(b => {
+    const k = b.dataset.k;
+    b.addEventListener("pointerdown", e => { e.preventDefault(); press(k, true); });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, () => press(k, false)));
+  });
+
+  reset();
+  setInterval(() => { if (mode === "play") step(); render(); }, TICK);
+})();
+</script>
+</body>
+</html>
