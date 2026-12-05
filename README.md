@@ -1,3 +1,5 @@
+<!-- You found my secret message! Here it is: Bad days are real, but they're not your whole story, you are enough exactly as you are right now. Keep going. <3 -->
+
 <p align="center">
 	<img src="DarioArzabaHero.png" alt="my banner">
 </p>
@@ -18,9 +20,9 @@
 <br/>
 
 <h2 align="left">What I Work With</h2>
-
+<br/>
 <p align="left">
-  <b>Current stack</b><br/>
+  <b>Current stack - Automation & E2E</b><br/><br/>
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" title="Java" width="48" height="48"/>
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg" alt="Kotlin" title="Kotlin" width="48" height="48"/>
   <img src="icons/rust.svg" alt="Rust" title="Rust" width="48" height="48"/>
@@ -29,12 +31,10 @@
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" title="Python" width="48" height="48"/>
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" title="JavaScript" width="48" height="48"/>
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript" title="TypeScript" width="48" height="48"/>
-  <br/>
-  <sub>Test automation · QA · End-to-end testing · TestNG</sub>
 </p>
-
+<br/>
 <p align="left">
-  <b>Also in my toolbox</b><br/>
+  <b>Also in my toolbox</b><br/><br/>
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/junit/junit-original.svg" alt="JUnit" title="JUnit" width="36" height="36"/>
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cucumber/cucumber-plain.svg" alt="Cucumber" title="Cucumber" width="36" height="36"/>
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="Postman" title="Postman" width="36" height="36"/>
@@ -63,9 +63,9 @@
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg" alt="Jira" title="Jira" width="36" height="36"/>
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/confluence/confluence-original.svg" alt="Confluence" title="Confluence" width="36" height="36"/>
 </p>
-
+<br/>
 <p align="left">
-  <b>Engineering roots</b><br/>
+  <b>Engineering Expertise</b><br/><br/>
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" title="C++" width="32" height="32"/>
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/embeddedc/embeddedc-original.svg" alt="Embedded C" title="Embedded C" width="32" height="32"/>
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg" alt="Arduino" title="Arduino" width="32" height="32"/>
@@ -78,44 +78,40 @@
 
 <br/>
 
-## Coding Activity 👨‍💻
+## Coding Activity
 
 <img
   src="https://github.com/darioarzaba/darioarzaba/blob/main/images/stat.svg"
   alt="Dario Arzaba WakaTime Activity"
 />
 
-<br/>
-
-## CAD and 3D Models 💻	
-
-<a href="https://grabcad.com/dario.arzaba-1" target="blank"><img align="center" src="S1.png" alt="GrabCAD"/></a>
+---
 
 <br/>
-
-<br/>
-
-## Space Shooter
-
-A tiny ASCII arcade game I made. Click the screen to play it in your browser, then send your score to the leaderboard below.
+<img align="right" alt="Dog" width="180" src="cat.gif" />
+<img align="left" alt="Dog" width="150" src="dog.gif" />
+<h3 align="center"></h3>
 
 <p align="center">
-  <a href="https://darioarzaba.github.io/DarioArzaba/game/"><img src="assets/shooter.svg" alt="An ASCII space shooter playing itself. Click to play." width="468"></a>
+  <img src="assets/signature.svg" width="260" alt="Dario Arzaba, handwritten">
+  <br>
+  <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FDarioArzaba&label=Visitor&countColor=%23ba68c8g" />
+  <br>
+  <br>
+  ⭐ Thank you ⭐<br>
 </p>
-
-<div align="center">
-
-<!-- LEADERBOARD:START -->
-_No scores yet. Be the first!_
-<!-- LEADERBOARD:END -->
-
-</div>
 
 <br/>
 
-## Spin This Gear ⚙️
+## 3D Models
 
-Yes, a README can show 3D models. Drag to rotate, scroll to zoom.
+<p align="left">
+  Feel free to grab a copyfrom GrabCAD:<br/>
+</p>
+<a href="https://grabcad.com/dario.arzaba-1" target="blank"><img align="center" src="S1.png" alt="GrabCAD"/></a>
+<br/>
+
+Fun fact: a README can render 3D models ->
 
 ```stl
 solid gear
@@ -2812,24 +2808,19 @@ endsolid gear
 
 <br/>
 
+This is a tiny ASCII game I made. Click the screen to play it and then send your score to the leaderboard below.
+
 <p align="center">
-  <img src="assets/signature.svg" width="260" alt="Dario Arzaba, handwritten">
+  <a href="https://darioarzaba.github.io/DarioArzaba/game/"><img src="assets/shooter.svg" alt="An ASCII space shooter playing itself. Click to play." width="468"></a>
 </p>
 
----
+<div align="center">
+
+<!-- LEADERBOARD:START -->
+_No scores yet. Be the first!_
+<!-- LEADERBOARD:END -->
+
+</div>
 
 <br/>
-<img align="right" alt="Dog" width="180" src="cat.gif" />
-<img align="left" alt="Dog" width="150" src="dog.gif" />
-<h3 align="center"></h3>
 
-<p align="center">
-  You are the visitor number:<br>
-  <br>
-  <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2FDarioArzaba&label=Visitor&countColor=%23ba68c8g" />
-  <br>
-  <br>
-  ⭐ Thank you ⭐<br>
-</p>
-
-<!-- You are awesome! <3 -->
